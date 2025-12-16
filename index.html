@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nebula | Interactive 3D Particles</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <!-- MediaPipe Globals -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div id="loader" class="loader">
+        <div class="spinner"></div>
+        <p>Initializing Nebula...</p>
+    </div>
+
+    <!-- Video Element for Camera (visible now) -->
+    <video id="input_video" autoplay playsinline></video>
+
+    <!-- UI Overlay -->
+    <div class="ui-container">
+        <div class="header">
+            <h1>NEBULA</h1>
+            <p>Gesture Controlled Particle System</p>
+        </div>
+
+        <div class="controls-panel">
+            <div class="status-indicator" id="status">
+                <div class="dot"></div>
+                <span>Camera Detecting...</span>
+            </div>
+
+            <div class="gesture-guide">
+                <div class="guide-item">
+                    <span class="icon">🖐️</span>
+                    <span class="text">Move Hand <span class="highlight">Rotate</span></span>
+                </div>
+                <div class="guide-item">
+                    <span class="icon">👌</span>
+                    <span class="text">Pinch <span class="highlight">Scatter</span></span>
+                </div>
+                <div class="guide-item">
+                    <span class="icon">✊</span>
+                    <span class="text">Fist <span class="highlight">Color Shift</span></span>
+                </div>
+                <div class="guide-item">
+                    <span class="icon">✌️</span>
+                    <span class="text">Peace Sign <span class="highlight">Next Shape</span></span>
+                </div>
+            </div>
+
+            <div class="shape-selector">
+                <button class="glass-btn active" data-shape="solar_system">Solar System</button>
+                <button class="glass-btn" data-shape="sun">Sun</button>
+                <button class="glass-btn" data-shape="mercury">Mercury</button>
+                <button class="glass-btn" data-shape="venus">Venus</button>
+                <button class="glass-btn" data-shape="earth">Earth</button>
+                <button class="glass-btn" data-shape="mars">Mars</button>
+                <button class="glass-btn" data-shape="jupiter">Jupiter</button>
+                <button class="glass-btn" data-shape="saturn">Saturn</button>
+                <button class="glass-btn" data-shape="uranus">Uranus</button>
+                <button class="glass-btn" data-shape="neptune">Neptune</button>
+                <button class="glass-btn" data-shape="heart">Heart</button>
+                <button class="glass-btn" data-shape="flower">Flower</button>
+                <button class="glass-btn" data-shape="spiral">Spiral</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
